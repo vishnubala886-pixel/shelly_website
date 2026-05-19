@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shelly - Events</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fcfdfd;
+            color: #333;
+            overflow-x: hidden; /* Prevents layout-breaking horizontal scrolling on mobile viewports */
+        }
+
+        header.shelly-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #fff;
+            padding: 15px 6%;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .head {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 800;
+            color: #22222296;
+            letter-spacing: 1.5px;
+        }
+
+        .green-leaf {
+            font-size: 28px;
+            color: black;
+            background: orange;
+            border-radius: 50%;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-group {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-box, .clock-box, .location-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-icon {
+            font-size: 26px;
+            color: orange;
+            padding: 10px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-text h4, .clock-text h4, .location-text h4 {
+            margin: 0;
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-text p, .clock-text p, .location-text p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+        }
+
+        hr.nav-sep {
+            border: none;
+            border-top: 2px solid #eef2f5;
+            margin: 0;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 6%;
+            background-color: #fff;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgb(79, 117, 233);
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+            padding: 10px 0;
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: orange;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 12.5%;
+            background-color: orange;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 75%;
+        }
+
+        .nav-links a.active {
+            color: orange;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .social {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .social div {
+            width: 34px;
+            height: 34px;
+            border: 2px solid orange;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: orange;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .social div:hover {
+            background-color: orange;
+            color: #fff;
+        }
+
+        .breadcrumb-area {
+            padding: 20px 6%;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .breadcrumb-area span {
+            color: #333;
+        }
+
+        .page-main-title {
+            padding: 0 6% 40px 6%;
+            font-size: 42px;
+            font-weight: 800;
+            color: #2d2d2d;
+            margin: 0;
+        }
+
+        /* --- Main Content Grid Container --- */
+        .events-main-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            padding: 0 6% 60px 6%;
+            box-sizing: border-box;
+        }
+
+        .event-card-row {
+            display: flex;
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border: 1px solid #f0f4f7;
+            align-items: center;
+            gap: 30px;
+            box-sizing: border-box;
+        }
+
+        .event-banner-img {
+            width: 200px;
+            height: 130px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .event-info-block {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+            min-width: 0; /* Prevents text overflow breaking item card containers */
+        }
+
+        .event-time-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #999;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+
+        .event-time-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .event-time-meta i {
+            color: #ff9f43;
+        }
+
+        .event-info-block h3 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .event-venue {
+            font-size: 13px;
+            color: #777;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            word-break: break-word; /* Allows long addresses to wrap safely on tiny layout segments */
+        }
+
+        .event-venue i {
+            color: #ff7d44;
+            flex-shrink: 0;
+        }
+
+        .event-cost-tag {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ff7d44;
+            padding-right: 15px;
+            white-space: nowrap;
+        }
+
+        .event-cost-tag.free-tag {
+            color: #4caf50;
+        }
+
+        /* Stats Banner Layout Style */
+        .stats-banner {
+            background: linear-gradient(90deg, #ff7d44, #ffca28);
+            margin: 40px 4%;
+            border-radius: 60px;
+            padding: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #fff;
+            flex-wrap: wrap;
+            gap: 40px;
+            height: 180px;
+        }
+
+        .stats-left-text {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-start;
+            min-width: 240px;
+        }
+
+        .stats-left-text h2 {
+            font-size: 34px;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+            color: #fff;
+        }
+
+        .btn-blue-solid {
+            background-color: rgb(21, 101, 192);
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: background 0.3s ease;
+        }
+
+        .btn-blue-solid:hover {
+            background-color: #15458c;
+        }
+
+        .stats-group-wrapper {
+            display: flex;
+            gap: 60px;
+            flex-wrap: wrap;
+            flex: 1.5;
+            justify-content: space-around;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: #fff;
+            min-width: 80px;
+        }
+
+        .stat-item h3 {
+            font-size: 46px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .stat-item p {
+            font-size: 14px;
+            opacity: 0.95;
+            margin: 5px 0 0 0;
+            font-weight: 500;
+        }
+
+        footer.shelly-bottom {
+            background-color: #fff;
+            padding: 40px 6% 20px 6%;
+            border-top: 1px solid #f0f4f7;
+        }
+
+        .footer-links-container {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 40px;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-col h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin: 0 0 20px 0;
+        }
+
+        .footer-col .info-box-alt {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .footer-col .info-box-alt i {
+            color: orange;
+            font-size: 16px;
+        }
+
+        .footer-col .info-box-alt div h4 {
+            margin: 0;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .footer-col .info-box-alt div p {
+            margin: 0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+            font-size: 12px;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: rgb(21, 101, 192);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: orange;
+        }
+
+        .footer-base {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f0f4f7;
+            padding-top: 20px;
+            font-size: 13px;
+            color: #999;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social-icons a {
+            color: orange;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        /* --- TARGETED BREAKPOINTS FOR SMALL DEVICE RESPONSIVENESS --- */
+        @media (max-width: 991px) {
+            header.shelly-top, .nav {
+                justify-content: center;
+                text-align: center;
+            }
+            .info-group {
+                justify-content: center;
+            }
+            .stats-banner {
+                justify-content: center;
+                text-align: center;
+            }
+            .stats-left-text {
+                align-items: center;
+                margin-bottom: 10px;
+            }
+            .stats-group-wrapper {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-main-title {
+                font-size: 34px;
+                text-align: center;
+                padding-bottom: 20px;
+            }
+            .breadcrumb-area {
+                text-align: center;
+            }
+            .event-card-row {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+                padding: 20px;
+            }
+            .event-banner-img {
+                width: 100%;
+                height: 200px;
+                max-width: 400px;
+            }
+            .event-time-meta {
+                justify-content: center;
+            }
+            .event-venue {
+                justify-content: center;
+            }
+            .event-cost-tag {
+                padding-right: 0;
+            }
+            .stats-banner {
+                padding: 40px 30px;
+            }
+            .stats-left-text h2 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+            .event-banner-img {
+                height: 160px;
+            }
+            .event-info-block h3 {
+                font-size: 18px;
+            }
+            .stats-left-text h2 {
+                font-size: 26px;
+            }
+            .stat-item h3 {
+                font-size: 38px;
+            }
+            .footer-base {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="shelly-top">
+        <div class="logo-area">
+            <span class="material-symbols-outlined green-leaf">eco</span>
+            <h1 class="head">SHELLY</h1>
+        </div>
+        <div class="info-group">
+            <div class="contact-box">
+                <span class="material-symbols-outlined contact-icon">call</span>
+                <div class="contact-text">
+                    <h4>Call Us</h4>
+                    <p>+2 342 5446 67</p>
+                </div>
+            </div>
+            <div class="clock-box">
+                <span class="material-symbols-outlined contact-icon">schedule</span>
+                <div class="clock-text">
+                    <h4>Business hours</h4>
+                    <p>Mon - Fri 8 AM - 5 PM</p>
+                </div>
+            </div>
+            <div class="location-box">
+                <span class="material-symbols-outlined contact-icon">location_on</span>
+                <div class="location-text">
+                    <h4>Location</h4>
+                    <p>Franklin St, Greenpoint Ave</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <hr class="nav-sep">
+
+    <div class="nav">
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="classes.html">Classes</a>
+            <a href="teachers.html">Teachers</a>
+            <a href="events.html" class="active">Events</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="social">
+            <div class="x"><i class="fa-brands fa-x-twitter"></i></div>
+            <div class="facebook"><i class="fa-brands fa-facebook-f"></i></div>
+            <div class="linkedin"><i class="fa-brands fa-linkedin-in"></i></div>
+        </div>
+    </div>
+
+    <div class="breadcrumb-area">
+        Home &nbsp;•&nbsp; <span>Events</span>
+    </div>
+
+    <h1 class="page-main-title">Events</h1>
+
+    <section class="events-main-grid">
+
+        <div class="event-card-row">
+            <img class="event-banner-img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=400&h=260&fit=crop" alt="Event 1">
+            <div class="event-info-block">
+                <div class="event-time-meta">
+                    <span><i class="fa-regular fa-calendar"></i> December 30, 2022</span>
+                    <span><i class="fa-regular fa-clock"></i> 12:00 pm</span>
+                </div>
+                <h3>Explore Watercolor Illustration</h3>
+                <div class="event-venue"><i class="fa-solid fa-location-dot"></i> 25 Grafton St, Worcester</div>
+            </div>
+            <div class="event-cost-tag">$8</div>
+        </div>
+
+        <div class="event-card-row">
+            <img class="event-banner-img" src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=400&h=260&fit=crop" alt="Event 2">
+            <div class="event-info-block">
+                <div class="event-time-meta">
+                    <span><i class="fa-regular fa-calendar"></i> December 30, 2022</span>
+                    <span><i class="fa-regular fa-clock"></i> 11:AM to 1PM</span>
+                </div>
+                <h3>Environment Conference</h3>
+                <div class="event-venue"><i class="fa-solid fa-location-dot"></i> 9 Grafton St, Worcester</div>
+            </div>
+            <div class="event-cost-tag">$16</div>
+        </div>
+
+        <div class="event-card-row">
+            <img class="event-banner-img" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=400&h=260&fit=crop" alt="Event 3">
+            <div class="event-info-block">
+                <div class="event-time-meta">
+                    <span><i class="fa-regular fa-calendar"></i> December 30, 2022</span>
+                    <span><i class="fa-regular fa-clock"></i> 5:00 pm</span>
+                </div>
+                <h3>Digital Transformation Conference</h3>
+                <div class="event-venue"><i class="fa-solid fa-location-dot"></i> 88 Grafton St, Worcester</div>
+            </div>
+            <div class="event-cost-tag free-tag">Free</div>
+        </div>
+
+        <div class="event-card-row">
+            <img class="event-banner-img" src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=400&h=260&fit=crop" alt="Event 4">
+            <div class="event-info-block">
+                <div class="event-time-meta">
+                    <span><i class="fa-regular fa-calendar"></i> December 23, 2022</span>
+                    <span><i class="fa-regular fa-clock"></i> 9:30 am</span>
+                </div>
+                <h3>Boost Your Productivity</h3>
+                <div class="event-venue"><i class="fa-solid fa-location-dot"></i> 1 Grafton St, Worcester, MA 01604, USA</div>
+            </div>
+            <div class="event-cost-tag free-tag">Free</div>
+        </div>
+
+        <div class="event-card-row">
+            <img class="event-banner-img" src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=400&h=260&fit=crop" alt="Event 5">
+            <div class="event-info-block">
+                <div class="event-time-meta">
+                    <span><i class="fa-regular fa-calendar"></i> December 30, 2022</span>
+                    <span><i class="fa-regular fa-clock"></i> 11:15 am</span>
+                </div>
+                <h3>Environment Conference</h3>
+                <div class="event-venue"><i class="fa-solid fa-location-dot"></i> 1 Grafton St, Worcester, MA 01604, USA</div>
+            </div>
+            <div class="event-cost-tag free-tag">Free</div>
+        </div>
+
+        <div class="event-card-row">
+            <img class="event-banner-img" src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=400&h=260&fit=crop" alt="Event 6">
+            <div class="event-info-block">
+                <div class="event-time-meta">
+                    <span><i class="fa-regular fa-calendar"></i> November 28, 2022</span>
+                    <span><i class="fa-regular fa-clock"></i> 7:45 am</span>
+                </div>
+                <h3>Digital Transformation Conference</h3>
+                <div class="event-venue"><i class="fa-solid fa-location-dot"></i> 1 Grafton St, Worcester, MA 01604, USA</div>
+            </div>
+            <div class="event-cost-tag">$45</div>
+        </div>
+
+    </section>
+
+    <div class="stats-banner">
+        <div class="stats-left-text">
+            <h2>Join us <br>and stay tuned!</h2>
+            <button class="btn-blue-solid">Graduate</button>
+        </div>
+        <div class="stats-group-wrapper">
+            <div class="stat-item">
+                <h3>570</h3>
+                <p>Graduated</p>
+            </div>
+            <div class="stat-item">
+                <h3>27</h3>
+                <p>Teachers</p>
+            </div>
+            <div class="stat-item">
+                <h3>11</h3>
+                <p>Awards</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="shelly-bottom">
+        <div class="footer-links-container">
+            <div class="footer-col">
+                <h3>Contact us</h3>
+                <div class="info-box-alt">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Call Us</h4>
+                        <p>+2 342 5446 67</p>
+                    </div>
+                </div>
+                <div class="info-box-alt">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h4>Business hours</h4>
+                        <p>Mon - Fri 8 AM - 5 PM</p>
+                    </div>
+                </div>
+                <div class="info-box-alt">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Location</h4>
+                        <p>Franklin St, Greenpoint Ave</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">- About Us</a></li>
+                    <li><a href="classes.html">- Our Classes</a></li>
+                    <li><a href="teachers.html">- School Teachers</a></li>
+                    <li><a href="events.html">- Recent Events</a></li>
+                    <li><a href="news.html">- Our news</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-base">
+            <p>© Copyrights 2021 Shelly All rights reserved</p>
+            <div class="footer-social-icons">
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

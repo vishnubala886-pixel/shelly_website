@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shelly - Primary School Landing Page</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fcfdfd;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header.shelly-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #fff;
+            padding: 15px 6%;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .head {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 800;
+            color: #22222296;
+            letter-spacing: 1.5px;
+        }
+
+        .green-leaf {
+            font-size: 28px;
+            color: black;
+            background: orange;
+            border-radius: 50%;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-group {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-box,
+        .clock-box,
+        .location-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-icon {
+            font-size: 26px;
+            color: orange;
+            padding: 10px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-text h4,
+        .clock-text h4,
+        .location-text h4 {
+            margin: 0;
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-text p,
+        .clock-text p,
+        .location-text p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+        }
+
+        hr.nav-sep {
+            border: none;
+            border-top: 2px solid #eef2f5;
+            margin: 0;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 6%;
+            background-color: #fff;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgb(79, 117, 233);
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+            padding: 10px 0;
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: orange;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 12.5%;
+            background-color: orange;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 75%;
+        }
+
+        .nav-links a.active {
+            color: orange;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .social {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .social div {
+            width: 34px;
+            height: 34px;
+            border: 2px solid orange;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: orange;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .social div:hover {
+            background-color: orange;
+            color: #fff;
+        }
+
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 8%;
+            background-color: #fff;
+            gap: 50px;
+        }
+
+        .content-head {
+            flex: 1.2;
+        }
+
+        .content-head h1 {
+            font-size: 54px;
+            font-weight: 800;
+            color: #2d2d2d;
+            line-height: 1.1;
+            margin: 0 0 25px 0;
+        }
+
+        .content-head h1 span {
+            color: orange;
+        }
+
+        .content-head p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #777;
+            margin: 0 0 30px 0;
+            border-left: 3px solid orange;
+            padding-left: 20px;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            border: 2px solid #eef2f5;
+            border-radius: 30px;
+            padding: 5px 20px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            box-sizing: border-box;
+        }
+
+        .search-container input {
+            border: none;
+            outline: none;
+            padding: 10px;
+            width: 100%;
+            font-size: 15px;
+        }
+
+        .search-container span {
+            color: #1a73e8;
+            cursor: pointer;
+        }
+
+        .content-img-container {
+            flex: 1;
+            position: relative;
+            height: 480px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .circle-shape {
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .shape-orange-big {
+            width: 90px;
+            height: 90px;
+            background-color: #ff7d44;
+            right: 20px;
+            top: 40px;
+        }
+
+        .shape-orange-small {
+            width: 35px;
+            height: 35px;
+            background-color: #ff9f43;
+            right: 100px;
+            top: 150px;
+            z-index: 2;
+        }
+
+        .shape-yellow {
+            width: 60px;
+            height: 60px;
+            background-color: #ffca28;
+            left: 10px;
+            bottom: 140px;
+        }
+
+        .shape-orange-tiny {
+            width: 25px;
+            height: 25px;
+            background-color: #ff7d44;
+            right: 120px;
+            bottom: 40px;
+        }
+
+        .hero-img {
+            position: absolute;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .img-1 {
+            width: 190px;
+            height: 190px;
+            left: 50px;
+            top: 30px;
+            z-index: 1;
+        }
+
+        .img-2 {
+            width: 150px;
+            height: 150px;
+            right: 10px;
+            bottom: 80px;
+            z-index: 2;
+        }
+
+        .img-3 {
+            width: 120px;
+            height: 120px;
+            left: 110px;
+            bottom: 40px;
+            z-index: 3;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px 0;
+            padding: 0 6%;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #2d2d2d;
+            margin: 0 0 15px 0;
+        }
+
+        .section-title h2 span {
+            color: orange;
+        }
+
+        .section-title p {
+            font-size: 15px;
+            color: #777;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .features-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 0 6%;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .feature-card {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+            max-width: 320px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0f4f7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .feature-card.center-card {
+            border: 2px solid #eef2f5;
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            color: #ff9f43;
+            margin-bottom: 20px;
+        }
+
+        .feature-card img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin: 0 0 15px 0;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #777;
+            line-height: 1.6;
+            margin: 0 0 20px 0;
+        }
+
+        .feature-btn {
+            background-color: orange;
+            color: #fff;
+            padding: 12px 35px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            display: inline-block;
+            border: none;
+            box-shadow: 0 4px 12px rgba(255, 165, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-btn:hover {
+            background-color: #e69500;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 165, 0, 0.3);
+        }
+
+        .events-section {
+            display: flex;
+            padding: 60px 6%;
+            gap: 50px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .events-left {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .events-left h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin: 0 0 15px 0;
+        }
+
+        .events-left h2 span {
+            color: orange;
+        }
+
+        .events-left p {
+            color: #777;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0 0 40px 0;
+        }
+
+        .event-images-layout {
+            position: relative;
+            height: 400px;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .ev-img-main {
+            width: 240px;
+            height: 340px;
+            border-radius: 16px;
+            object-fit: cover;
+        }
+
+        .ev-img-sub1 {
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            object-fit: cover;
+            position: absolute;
+            left: 260px;
+            top: 20px;
+        }
+
+        .ev-img-sub2 {
+            width: 140px;
+            height: 140px;
+            border-radius: 12px;
+            object-fit: cover;
+            position: absolute;
+            left: 260px;
+            top: 140px;
+        }
+
+        .events-right {
+            flex: 1.2;
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .event-row {
+            display: flex;
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0f4f7;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .event-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #999;
+            flex-wrap: wrap;
+        }
+
+        .event-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .event-details h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .event-location {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .event-price {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ff7d44;
+            white-space: nowrap;
+        }
+
+        .event-price.free {
+            color: #4caf50;
+        }
+
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 6%;
+            margin-bottom: 40px;
+        }
+
+        .class-card {
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0f4f7;
+        }
+
+        .class-card img.class-banner {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .class-body {
+            padding: 25px;
+        }
+
+        .class-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+            color: #ff9f43;
+            font-weight: 600;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .class-body h3 {
+            margin: 0 0 20px 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .class-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #f0f4f7;
+            padding-top: 15px;
+        }
+
+        .teacher-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .teacher-info img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .teacher-info span {
+            font-size: 13px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .class-price {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ff7d44;
+        }
+
+        .classes-btn-container {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0 80px 0;
+        }
+
+        .gallery-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 0 6%;
+            margin-bottom: 80px;
+        }
+
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+            max-width: 100%;
+        }
+
+        .teachers-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            padding: 0 6%;
+            margin-bottom: 100px;
+        }
+
+        .teacher-card-main {
+            text-align: center;
+        }
+
+        .teacher-img-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 300px;
+            margin-bottom: 15px;
+        }
+
+        .teacher-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .share-bubble {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background-color: orange;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .teacher-card-main h3 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .teacher-card-main p {
+            margin: 0;
+            font-size: 13px;
+            color: rgb(79, 117, 233);
+            font-weight: 500;
+        }
+
+        .footer-banner {
+            background: linear-gradient(90deg, #ff7d44, #ffca28);
+            margin: 0 6% 40px 6%;
+            border-radius: 24px;
+            padding: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #fff;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-banner-left {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-banner-left h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin: 0 0 15px 0;
+            line-height: 1.2;
+        }
+
+        .footer-banner-left p {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .footer-banner-right {
+            flex: 1.2;
+            min-width: 250px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-end;
+            width: 100%;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .form-row input,
+        .footer-banner-right textarea {
+            background-color: #fff;
+            border: none;
+            outline: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .footer-banner-right textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        .submit-banner-btn {
+            background-color: rgb(21, 101, 192);
+            color: #fff;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .submit-banner-btn:hover {
+            background-color: #15458c;
+        }
+
+        footer.shelly-bottom {
+            background-color: #fff;
+            padding: 40px 6% 20px 6%;
+            border-top: 1px solid #f0f4f7;
+        }
+
+        .footer-links-container {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 40px;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-col h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin: 0 0 20px 0;
+        }
+
+        .footer-col .info-box-alt {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .footer-col .info-box-alt i {
+            color: orange;
+            font-size: 16px;
+        }
+
+        .footer-col .info-box-alt div h4 {
+            margin: 0;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .footer-col .info-box-alt div p {
+            margin: 0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: rgb(21, 101, 192);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: orange;
+        }
+
+        .footer-base {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f0f4f7;
+            padding-top: 20px;
+            font-size: 13px;
+            color: #999;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social-icons a {
+            color: orange;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        /* --- MEDIA QUERIES FOR MOBILE STYLING --- */
+        @media (max-width: 991px) {
+            header.shelly-top {
+                justify-content: center;
+                text-align: center;
+            }
+            .info-group {
+                justify-content: center;
+            }
+            .nav {
+                justify-content: center;
+            }
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 6%;
+            }
+            .content-head p {
+                border-left: none;
+                padding-left: 0;
+            }
+            .search-container {
+                margin: 0 auto;
+            }
+            
+            /* --- REMOVED ABSOLUTE IMAGES & SHAPES FOR CLEAN MOBILE LOOK --- */
+            .content-img-container {
+                display: none; /* Mobile view-la complete-ah intha container hide aaidum */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-head h1 {
+                font-size: 38px;
+            }
+            .feature-card.center-card {
+                transform: scale(1);
+            }
+            .events-section {
+                padding: 40px 6%;
+            }
+            .event-row {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-banner {
+                padding: 30px;
+                margin: 0 4% 40px 4%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+            .event-images-layout {
+                height: 300px;
+                width: 100%;
+            }
+            .ev-img-main { width: 160px; height: 240px; }
+            .ev-img-sub1 { width: 70px; height: 70px; left: 180px; }
+            .ev-img-sub2 { width: 90px; height: 90px; left: 180px; top: 100px; }
+            .footer-base {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="shelly-top">
+        <div class="logo-area">
+            <span class="material-symbols-outlined green-leaf">eco</span>
+            <h1 class="head">SHELLY</h1>
+        </div>
+        <div class="info-group">
+            <div class="contact-box">
+                <span class="material-symbols-outlined contact-icon">call</span>
+                <div class="contact-text">
+                    <h4>Call Us</h4>
+                    <p>+2 342 5446 67</p>
+                </div>
+            </div>
+            <div class="clock-box">
+                <span class="material-symbols-outlined contact-icon">schedule</span>
+                <div class="clock-text">
+                    <h4>Business hours</h4>
+                    <p>Mon - Fri 8 AM - 5 PM</p>
+                </div>
+            </div>
+            <div class="location-box">
+                <span class="material-symbols-outlined contact-icon">location_on</span>
+                <div class="location-text">
+                    <h4>Location</h4>
+                    <p>Franklin St, Greenpoint Ave</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <hr class="nav-sep">
+
+    <div class="nav">
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="classes.html">Classes</a>
+            <a href="teachers.html">Teachers</a>
+            <a href="events.html">Events</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="social">
+            <div class="x"><i class="fa-brands fa-x-twitter"></i></div>
+            <div class="facebook"><i class="fa-brands fa-facebook-f"></i></div>
+            <div class="linkedin"><i class="fa-brands fa-linkedin-in"></i></div>
+        </div>
+    </div>
+
+    <section class="hero-section">
+        <div class="content-head">
+            <h1>The Smarter <br> Way to Learn <br><span>Anything</span></h1>
+            <p>More than a pixel-perfect WordPress theme: bold <br>
+                design, innovative features, developed for <br>
+                education/academic websites.</p>
+            <div class="search-container">
+                <input type="text" placeholder="Search classes">
+                <span class="material-symbols-outlined">search</span>
+            </div>
+        </div>
+        <div class="content-img-container">
+            <div class="circle-shape shape-orange-big"></div>
+            <div class="circle-shape shape-orange-small"></div>
+            <div class="circle-shape shape-yellow"></div>
+            <div class="circle-shape shape-orange-tiny"></div>
+            <img class="hero-img img-1"
+                src="https://th.bing.com/th/id/OIP.9AXSz6X3rUQqE4Nmh47bRgHaE8?w=290&h=193&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                alt="Teacher and Child">
+            <img class="hero-img img-2"
+                src="https://th.bing.com/th/id/OIP.hDZ3rlpMUBCNSOg91WWqRQHaE7?w=296&h=197&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                alt="Mother and Kid">
+            <img class="hero-img img-3"
+                src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?q=80&w=300&h=300&fit=crop"
+                alt="Boy in Class">
+        </div>
+    </section>
+
+    <div class="section-title">
+        <h2>Welcome to <span>Shelly</span></h2>
+        <p>Ecosystem blended learning off-the-shelf learning storytelling explainer animation completion criteria.</p>
+    </div>
+
+    <section class="features-container">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-user-tie"></i></div>
+            <h3>Experienced Teachers</h3>
+            <p>Morbi vel augue et metus pellentesque lacinia eu non odio.</p>
+        </div>
+        <div class="feature-card center-card">
+            <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?q=80&w=300&h=300&fit=crop"
+                alt="Program Icon">
+            <h3>Best Learning Programm</h3>
+            <p>Morbi vel augue et metus pellentesque lacinia eu non odio.</p>
+            <button class="feature-btn">Learn more</button>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-certificate"></i></div>
+            <h3>Global Certificate</h3>
+            <p>Diam risus neque, volutpat vel laoreet a, finibus volutpat.</p>
+        </div>
+    </section>
+
+    <section class="events-section">
+        <div class="events-left">
+            <h2>Upcoming <span>Event</span></h2>
+            <p>Learning record store (lrs) bite-sized learning avatar elearning, multimedia scenario serious games.</p>
+            <div class="event-images-layout">
+                <img class="ev-img-main"
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=400&h=260&fit=crop"
+                    alt="Swimming Lesson">
+                <img class="ev-img-sub1"
+                    src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=400&h=260&fit=crop"
+                    alt="Gym Lesson">
+                <img class="ev-img-sub2"
+                    src="https://img.freepik.com/premium-photo/children-doing-yoga-meditation-together_670382-128635.jpg"
+                    alt="Yoga Kid">
+            </div>
+        </div>
+        <div class="events-right">
+            <div class="event-row">
+                <div class="event-details">
+                    <div class="event-meta">
+                        <span><i class="fa-regular fa-calendar"></i> December 30, 2022</span>
+                        <span><i class="fa-regular fa-clock"></i> 12:00 pm</span>
+                    </div>
+                    <h3>Explore Watercolor Illustration</h3>
+                    <div class="event-location"><i class="fa-solid fa-location-dot"></i> 25 Grafton St, Worcester</div>
+                </div>
+                <div class="event-price">$8</div>
+            </div>
+            <div class="event-row">
+                <div class="event-details">
+                    <div class="event-meta">
+                        <span><i class="fa-regular fa-calendar"></i> December 30, 2022</span>
+                        <span><i class="fa-regular fa-clock"></i> 11:AM to 1PM</span>
+                    </div>
+                    <h3>Environment Conference</h3>
+                    <div class="event-location"><i class="fa-solid fa-location-dot"></i> 9 Grafton St, Worcester</div>
+                </div>
+                <div class="event-price">$16</div>
+            </div>
+            <div class="event-row">
+                <div class="event-details">
+                    <div class="event-meta">
+                        <span><i class="fa-regular fa-calendar"></i> December 30, 2022</span>
+                        <span><i class="fa-regular fa-clock"></i> 5:00 pm</span>
+                    </div>
+                    <h3>Digital Transformation Conference</h3>
+                    <div class="event-location"><i class="fa-solid fa-location-dot"></i> 88 Grafton St, Worcester</div>
+                </div>
+                <div class="event-price free">Free</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-title">
+        <h2>Our <span>Classes</span></h2>
+        <p>Application programming interface voice-over (vo) instructor led training curation, user created content.</p>
+    </div>
+
+    <section class="classes-grid">
+        <div class="class-card">
+            <img class="class-banner"
+                src="https://static.vecteezy.com/system/resources/previews/047/341/778/non_2x/young-boy-studying-hard-in-library-photo.jpg"
+                alt="Class 1">
+            <div class="class-body">
+                <div class="class-meta"><span>Mon-Fri</span> <span>10 AM - 12 AM</span></div>
+                <h3>Basic English Speaking and Grammar</h3>
+                <div class="class-footer">
+                    <div class="teacher-info">
+                        <img src="https://as2.ftcdn.net/v2/jpg/04/11/19/61/1000_F_411196155_bAztsXMFRSprbiFP8mWtDIG6WNVJCg6d.jpg"
+                            alt="T1">
+                        <span>Chikelu Obasea</span>
+                    </div>
+                    <div class="class-price">$45</div>
+                </div>
+            </div>
+        </div>
+        <div class="class-card">
+            <img class="class-banner"
+                src="https://as2.ftcdn.net/v2/jpg/04/11/19/61/1000_F_411196155_bAztsXMFRSprbiFP8mWtDIG6WNVJCg6d.jpg"
+                alt="Class 2">
+            <div class="class-body">
+                <div class="class-meta"><span>Mon-Fri</span> <span>10 AM - 12 AM</span></div>
+                <h3>Natural Sciences & Mathematics Courses</h3>
+                <div class="class-footer">
+                    <div class="teacher-info">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.0bQ-b_Fi948jridcm6ns1gHaLJ?rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="T2">
+                        <span>Dai Jiang</span>
+                    </div>
+                    <div class="class-price">$45</div>
+                </div>
+            </div>
+        </div>
+        <div class="class-card">
+            <img class="class-banner"
+                src="https://as1.ftcdn.net/v2/jpg/02/81/11/78/1000_F_281117876_2vlZ8U7WTPK2wxT3ctC0aZr6jSTPpJPh.jpg"
+                alt="Class 3">
+            <div class="class-body">
+                <div class="class-meta"><span>Mon-Fri</span> <span>10 AM - 12 AM</span></div>
+                <h3>Environmental Studies & Earth Sciences</h3>
+                <div class="class-footer">
+                    <div class="teacher-info">
+                        <img src="https://th.bing.com/th/id/OIP.9AXSz6X3rUQqE4Nmh47bRgHaE8?w=290&h=193&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                            alt="T3">
+                        <span>Polina Kerston</span>
+                    </div>
+                    <div class="class-price">$45</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="classes-btn-container">
+        <button class="feature-btn">Classes</button>
+    </div>
+
+    <div class="section-title">
+        <h2>Study Process <span>Gallery</span></h2>
+        <p>Instructor led training digital learning cbt completion criteria learning management system cognitive load
+            byod self-directed learning knowledge.</p>
+    </div>
+
+    <section class="gallery-container">
+        <img class="gallery-item"
+            src="https://thumbs.dreamstime.com/b/schoolgirl-asking-doubt-to-teacher-elementary-classroom-little-multiethnic-girls-help-solving-sums-male-friendly-listening-326906570.jpg"
+            style="width: 130px; height: 180px;" alt="G1">
+        <img class="gallery-item"
+            src="https://th.bing.com/th/id/OIP.MTdOzMmwfH0a5zFtVz-qlAHaE7?w=253&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+            style="width: 200px; height: 220px;" alt="G2">
+        <img class="gallery-item"
+            src="https://c8.alamy.com/comp/P3FEF4/exited-student-having-question-P3FEF4.jpg"
+            style="width: 140px; height: 140px;" alt="G3">
+        <img class="gallery-item"
+            src="https://thumbs.dreamstime.com/b/students-raising-hands-classroom-asking-questions-setting-their-to-ask-lecture-class-364185723.jpg"
+            style="width: 120px; height: 160px;" alt="G4">
+        <img class="gallery-item"
+            src="https://media.istockphoto.com/id/496658360/photo/college-students-answering-questions-in-class.jpg?s=612x612&w=0&k=20&c=ipcSg6Ps2TpUbK57L0dsL_jXWT1SXa6oNOIw08yLZ-w="
+            style="width: 180px; height: 180px;" alt="G5">
+    </section>
+
+    <div class="section-title">
+        <h2>Our Awesome <span>Teachers</span></h2>
+        <p>Rapid learning rapid authoring tools web based training (wbt) informal learning virtual classroom, roi
+            instructional designer big data.</p>
+    </div>
+
+    <section class="teachers-container">
+        <div class="teacher-card-main">
+            <div class="teacher-img-wrapper">
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/043/101/076/small_2x/ai-generated-teacher-standing-in-a-school-classroom-photo.jpeg"
+                    alt="Polina">
+                <div class="share-bubble"><i class="fa-solid fa-share-nodes"></i></div>
+            </div>
+            <h3>Polina Kerston</h3>
+            <p>English Teacher</p>
+        </div>
+        <div class="teacher-card-main">
+            <div class="teacher-img-wrapper">
+                <img src="https://static.vecteezy.com/system/resources/previews/030/710/106/large_2x/happy-male-teacher-in-an-elementary-school-classroom-generative-ai-photo.jpg"
+                    alt="Faadi">
+                <div class="share-bubble"><i class="fa-solid fa-share-nodes"></i></div>
+            </div>
+            <h3>Faadi Al Rahman</h3>
+            <p>Instructor</p>
+        </div>
+        <div class="teacher-card-main">
+            <div class="teacher-img-wrapper">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.3q1wvKmxWDu697sEhrgDGAHaE7?rs=1&pid=ImgDetMain&o=7&rm=3"
+                    alt="Chikelu">
+                <div class="share-bubble"><i class="fa-solid fa-share-nodes"></i></div>
+            </div>
+            <h3>Chikelu Obasea</h3>
+            <p>Art Teacher</p>
+        </div>
+        <div class="teacher-card-main">
+            <div class="teacher-img-wrapper">
+                <img src="https://img.freepik.com/premium-photo/photography-professional-teacher-classroom_1288657-8428.jpg"
+                    alt="Katayama">
+                <div class="share-bubble"><i class="fa-solid fa-share-nodes"></i></div>
+            </div>
+            <h3>Katayama Fumiki</h3>
+            <p>Teacher</p>
+        </div>
+    </section>
+
+    <div class="footer-banner">
+        <div class="footer-banner-left">
+            <h2>Join us <br>and stay tuned!</h2>
+            <p>Curation active learning ecosystem learning content management system lxd lxp rapid learning.</p>
+        </div>
+        <div class="footer-banner-right">
+            <div class="form-row">
+                <input type="text" placeholder="Your name">
+                <input type="email" placeholder="Your email">
+            </div>
+            <textarea placeholder="Message"></textarea>
+            <button class="submit-banner-btn">Send a message</button>
+        </div>
+    </div>
+
+    <footer class="shelly-bottom">
+        <div class="footer-links-container">
+            <div class="footer-col">
+                <h3>Contact us</h3>
+                <div class="info-box-alt">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Call Us</h4>
+                        <p>+2 342 5446 67</p>
+                    </div>
+                </div>
+                <div class="info-box-alt">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h4>Business hours</h4>
+                        <p>Mon - Fri 8 AM - 5 PM</p>
+                    </div>
+                </div>
+                <div class="info-box-alt">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Location</h4>
+                        <p>Franklin St, Greenpoint Ave</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">- About Us</a></li>
+                    <li><a href="classes.html">- Our Classes</a></li>
+                    <li><a href="teachers.html">- School Teachers</a></li>
+                    <li><a href="events.html">- Recent Events</a></li>
+                    <li><a href="news.html">- Our news</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-base">
+            <p>© Copyrights 2021 Shelly All rights reserved</p>
+            <div class="footer-social-icons">
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

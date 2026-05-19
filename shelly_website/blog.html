@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shelly - Our Blog</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fcfdfd;
+            color: #333;
+            overflow-x: hidden; /* Prevents structural breaking via horizontal scrolling */
+        }
+
+        header.shelly-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #fff;
+            padding: 15px 6%;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .head {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 800;
+            color: #22222296;
+            letter-spacing: 1.5px;
+        }
+
+        .green-leaf {
+            font-size: 28px;
+            color: black;
+            background: orange;
+            border-radius: 50%;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-group {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-box, .clock-box, .location-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-icon {
+            font-size: 26px;
+            color: orange;
+            padding: 10px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-text h4, .clock-text h4, .location-text h4 {
+            margin: 0;
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-text p, .clock-text p, .location-text p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+        }
+
+        hr.nav-sep {
+            border: none;
+            border-top: 2px solid #eef2f5;
+            margin: 0;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 6%;
+            background-color: #fff;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgb(79, 117, 233);
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+            padding: 10px 0;
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: orange;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 12.5%;
+            background-color: orange;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 75%;
+        }
+
+        .nav-links a.active {
+            color: orange;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .social {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .social div {
+            width: 34px;
+            height: 34px;
+            border: 2px solid orange;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: orange;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .social div:hover {
+            background-color: orange;
+            color: #fff;
+        }
+
+        .breadcrumb-area {
+            padding: 20px 6%;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .breadcrumb-area span {
+            color: #333;
+        }
+
+        .page-main-title {
+            padding: 0 6% 40px 6%;
+            font-size: 42px;
+            font-weight: 800;
+            color: #2d2d2d;
+            margin: 0;
+        }
+
+        /* --- Main Content Grid --- */
+        .blog-page-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+            padding: 0 6% 80px 6%;
+        }
+
+        .blog-main-content {
+            min-width: 0; /* Keeps content wrapping safely without grid blowout */
+        }
+
+        /* Blog Posts Styling */
+        .blog-post-card {
+            background-color: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+            border: 1px solid #f0f4f7;
+            margin-bottom: 40px;
+            box-sizing: border-box;
+        }
+
+        .post-img-wrapper {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .post-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 15px;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+
+        .post-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .post-meta i {
+            color: #ff9f43;
+        }
+
+        .blog-post-card h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #333;
+            margin: 0 0 15px 0;
+            line-height: 1.3;
+        }
+
+        .blog-post-card p {
+            font-size: 15px;
+            color: #777;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f0f4f7;
+            padding-top: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .read-more-btn {
+            background-color: rgb(21, 101, 192);
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .read-more-btn:hover {
+            background-color: #15458c;
+        }
+
+        .tags-under-post {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            color: rgb(21, 101, 192);
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .tags-under-post span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Sidebar Styling */
+        .sidebar-section {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .widget-search input {
+            width: 100%;
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: 1px solid #eef2f5;
+            outline: none;
+            background-color: #fff;
+            box-sizing: border-box;
+        }
+
+        .widget-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .widget-title::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 3px;
+            background-color: orange;
+            bottom: 0;
+            left: 0;
+        }
+
+        .sidebar-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .sidebar-list li i {
+            color: rgb(21, 101, 192);
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .tag-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-pill {
+            padding: 8px 15px;
+            background-color: #f0f4f7;
+            border-radius: 20px;
+            font-size: 13px;
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tag-pill:hover {
+            background-color: orange;
+            color: #fff;
+        }
+
+        /* Stats Banner Layout */
+        .stats-banner {
+            background: linear-gradient(90deg, #ff7d44, #ffca28);
+            margin: 40px 4%;
+            border-radius: 60px;
+            padding: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            height: 180px;
+        }
+
+        .stats-left-text {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-start;
+            min-width: 240px;
+        }
+
+        .stats-left-text h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+            color: #fff;
+        }
+
+        .btn-graduate {
+            background-color: rgb(21, 101, 192);
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-graduate:hover {
+            background-color: #15458c;
+        }
+
+        .stats-group-wrapper {
+            display: flex;
+            gap: 80px;
+            align-items: center;
+            flex-wrap: wrap;
+            flex: 1;
+            justify-content: space-around;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: #fff;
+            min-width: 80px;
+        }
+
+        .stat-item h3 {
+            font-size: 65px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .stat-item p {
+            font-size: 15px;
+            opacity: 0.9;
+            margin: 5px 0 0 0;
+            font-weight: 500;
+        }
+
+        footer.shelly-bottom {
+            background-color: #fff;
+            padding: 60px 6% 20px 6%;
+            border-top: 1px solid #f0f4f7;
+        }
+
+        .footer-links-container {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 40px;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .footer-col h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin: 0 0 20px 0;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: orange;
+        }
+
+        .footer-base {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f0f4f7;
+            padding-top: 20px;
+            font-size: 13px;
+            color: #999;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social-icons a {
+            color: orange;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        /* Quote Post Style */
+        .quote-post-card {
+            text-align: center;
+            background-color: #fff;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+            border: 1px solid #f0f4f7;
+            margin-bottom: 40px;
+            box-sizing: border-box;
+        }
+
+        .quote-post-card p {
+            font-size: 20px;
+            font-style: italic;
+            color: #333;
+            font-weight: 600;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* --- MEDIA QUERIES FOR RESPONSIVE DESIGN --- */
+        @media (max-width: 991px) {
+            header.shelly-top, .nav {
+                justify-content: center;
+                text-align: center;
+            }
+            .info-group {
+                justify-content: center;
+            }
+            .blog-page-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                padding-bottom: 60px;
+            }
+            .stats-banner {
+                justify-content: center;
+                text-align: center;
+            }
+            .stats-left-text {
+                align-items: center;
+            }
+            .stats-group-wrapper {
+                width: 100%;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-main-title {
+                font-size: 34px;
+                text-align: center;
+                padding-bottom: 20px;
+            }
+            .breadcrumb-area {
+                text-align: center;
+            }
+            .post-img-wrapper {
+                height: 280px;
+            }
+            .blog-post-card h2 {
+                font-size: 22px;
+            }
+            .quote-post-card p {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+            .blog-post-card {
+                padding: 20px;
+            }
+            .post-img-wrapper {
+                height: 200px;
+            }
+            .stats-banner {
+                padding: 30px;
+            }
+            .stats-left-text h2 {
+                font-size: 26px;
+            }
+            .stat-item h3 {
+                font-size: 38px;
+            }
+            .footer-base {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="shelly-top">
+        <div class="logo-area">
+            <span class="material-symbols-outlined green-leaf">eco</span>
+            <h1 class="head">SHELLY</h1>
+        </div>
+        <div class="info-group">
+            <div class="contact-box">
+                <span class="material-symbols-outlined contact-icon">call</span>
+                <div class="contact-text">
+                    <h4>Call Us</h4>
+                    <p>+2 342 5446 67</p>
+                </div>
+            </div>
+            <div class="clock-box">
+                <span class="material-symbols-outlined contact-icon">schedule</span>
+                <div class="clock-text">
+                    <h4>Business hours</h4>
+                    <p>Mon - Fri 8 AM - 5 PM</p>
+                </div>
+            </div>
+            <div class="location-box">
+                <span class="material-symbols-outlined contact-icon">location_on</span>
+                <div class="location-text">
+                    <h4>Location</h4>
+                    <p>Franklin St, Greenpoint Ave</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <hr class="nav-sep">
+
+    <div class="nav">
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="classes.html">Classes</a>
+            <a href="teachers.html">Teachers</a>
+            <a href="events.html">Events</a>
+            <a href="blog.html" class="active">Blog</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="social">
+            <div class="x"><i class="fa-brands fa-x-twitter"></i></div>
+            <div class="facebook"><i class="fa-brands fa-facebook-f"></i></div>
+            <div class="linkedin"><i class="fa-brands fa-linkedin-in"></i></div>
+        </div>
+    </div>
+
+    <div class="breadcrumb-area">
+        Home &nbsp;•&nbsp; <span>Blog</span>
+    </div>
+
+    <h1 class="page-main-title">Blog</h1>
+
+    <section class="blog-page-container">
+        
+        <div class="blog-main-content">
+            
+            <div class="blog-post-card">
+                <div class="post-img-wrapper">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.Q-JPYqTrkgkz4vcwNH3RzQHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Tech">
+                </div>
+                <div class="post-meta">
+                    <span><i class="fa-solid fa-user"></i> by admin</span>
+                    <span><i class="fa-solid fa-calendar"></i> November 28, 2022</span>
+                    <span><i class="fa-solid fa-tag"></i> School, Teachers</span>
+                </div>
+                <h2>This Long-Awaited Technology May Finally Change the World</h2>
+                <p>Donec hendrerit mauris sed tellus consequat, vitae eleifend risus posuere. Fusce vulputate dui ultrices mauris iaculis ultrices. Praesent hendrerit augue non massa efficitur, varius placerat nibh consectetur...</p>
+                <div class="post-footer">
+                    <a href="#" class="read-more-btn">Read more</a>
+                    <div class="tags-under-post">
+                        <span><i class="fa-solid fa-graduation-cap"></i> English</span>
+                        <span><i class="fa-solid fa-book"></i> Teachers</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-post-card">
+                <div class="post-img-wrapper">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.rsFNABkEMEdhyLnyYTTJ1QHaFb?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Digital">
+                </div>
+                <div class="post-meta">
+                    <span><i class="fa-solid fa-user"></i> by admin</span>
+                    <span><i class="fa-solid fa-calendar"></i> November 28, 2022</span>
+                    <span><i class="fa-solid fa-tag"></i> Class, School, Theme</span>
+                </div>
+                <h2>The digital revolution in higher education</h2>
+                <p>Donec hendrerit mauris sed tellus consequat, vitae eleifend risus posuere. Fusce vulputate dui ultrices mauris iaculis ultrices. Praesent hendrerit augue non massa efficitur, varius placerat nibh consectetur...</p>
+                <div class="post-footer">
+                    <a href="#" class="read-more-btn">Read more</a>
+                    <div class="tags-under-post">
+                        <span><i class="fa-solid fa-clock"></i> Lessons</span>
+                        <span><i class="fa-solid fa-graduation-cap"></i> Study</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote-post-card">
+                <p>"Nullam erat dolor, hendrerit id turpis laoreet, congue dapibus odio. Duis tempor eros tortor, a ornare arcu egestas quis. Donec vehicula eget quam..."</p>
+                <span style="color:orange; font-weight: bold; display: block; margin-top: 15px;">Patrik Podolski</span>
+            </div>
+
+            <div class="blog-post-card">
+                <div class="post-img-wrapper">
+                    <img src="https://img.freepik.com/premium-photo/teacher-helps-student-class_14117-738112.jpg" alt="College">
+                </div>
+                <div class="post-meta">
+                    <span><i class="fa-solid fa-user"></i> by admin</span>
+                    <span><i class="fa-solid fa-calendar"></i> November 28, 2022</span>
+                    <span><i class="fa-solid fa-tag"></i> Class, Teachers</span>
+                </div>
+                <h2>College is Dying, Design Your Own Education</h2>
+                <div class="post-footer">
+                    <a href="#" class="read-more-btn">Read more</a>
+                </div>
+            </div>
+
+        </div>
+
+        <aside class="sidebar-section">
+            
+            <div class="widget-search">
+                <input type="text" placeholder="Search...">
+            </div>
+
+            <div class="widget-categories">
+                <h3 class="widget-title">Categories</h3>
+                <ul class="sidebar-list">
+                    <li><i class="fa-solid fa-minus"></i> English</li>
+                    <li><i class="fa-solid fa-minus"></i> Lessons</li>
+                    <li><i class="fa-solid fa-minus"></i> Shelly</li>
+                    <li><i class="fa-solid fa-minus"></i> Teachers</li>
+                </ul>
+            </div>
+
+            <div class="widget-comments">
+                <h3 class="widget-title">Recent Comments</h3>
+                <ul class="sidebar-list">
+                    <li><i class="fa-solid fa-comment"></i> mariabutuse on This Long-Awaited Technology May Finally Change the World</li>
+                </ul>
+            </div>
+
+            <div class="widget-archives">
+                <h3 class="widget-title">Archives</h3>
+                <ul class="sidebar-list">
+                    <li><i class="fa-solid fa-minus"></i> November 2022</li>
+                </ul>
+            </div>
+
+            <div class="widget-tags">
+                <h3 class="widget-title">Tags</h3>
+                <div class="tag-pills">
+                    <a href="#" class="tag-pill">class</a>
+                    <a href="#" class="tag-pill">school</a>
+                    <a href="#" class="tag-pill">teachers</a>
+                    <a href="#" class="tag-pill">theme</a>
+                </div>
+            </div>
+
+            <div class="widget-calendar">
+                <h3 class="widget-title">Calendar</h3>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIsG-T16o8n5_f3v0t7nJ9H6P1O_G8K3X36w&s" style="width: 100%; border-radius: 10px;" alt="Calendar">
+            </div>
+
+        </aside>
+
+    </section>
+
+    <div class="stats-banner">
+        <div class="stats-left-text">
+            <h2>Join us <br>and stay tuned!</h2>
+            <button class="btn-graduate">Graduate</button>
+        </div>
+        <div class="stats-group-wrapper">
+            <div class="stat-item">
+                <h3>570</h3>
+                <p>Graduated</p>
+            </div>
+            <div class="stat-item">
+                <h3>27</h3>
+                <p>Teachers</p>
+            </div>
+            <div class="stat-item">
+                <h3>11</h3>
+                <p>Awards</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="shelly-bottom">
+        <div class="footer-links-container">
+            <div class="footer-col">
+                <h3>Contact us</h3>
+                <ul class="sidebar-list">
+                    <li><i class="fa-solid fa-phone" style="color:orange;"></i> +2 342 5446 67</li>
+                    <li><i class="fa-solid fa-clock" style="color:orange;"></i> Mon - Fri 8 AM - 5 PM</li>
+                    <li><i class="fa-solid fa-location-dot" style="color:orange;"></i> Franklin St, Greenpoint Ave</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="sidebar-list">
+                    <li><i class="fa-solid fa-minus"></i> <a href="about.html">About Us</a></li>
+                    <li><i class="fa-solid fa-minus"></i> <a href="classes.html">Our Classes</a></li>
+                    <li><i class="fa-solid fa-minus"></i> <a href="teachers.html">School Teachers</a></li>
+                    <li><i class="fa-solid fa-minus"></i> <a href="events.html">Recent Events</a></li>
+                    <li><i class="fa-solid fa-minus"></i> <a href="news.html">Our news</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-base">
+            <p>© Copyrights 2021 Shelly All rights reserved</p>
+            <div class="footer-social-icons">
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
